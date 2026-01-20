@@ -16,7 +16,9 @@ We target real multimodal QA over financial reports:
 - db/: vector_db_manager.py, parent_store_manager.py.
 - rag_agent/: LangGraph wiring (graph.py, nodes.py, edges.py, graph_state.py, prompts.py, schemas.py, tools.py).
 - core/: rag_system.py, document_manager.py.
-- ui/: app entry (Streamlit placeholder).
+- ui/: Gradio app entry (`app.py` + `gradio_app.py`) with:
+  - Ingestion tab: upload PDFs -> call ingestion pipelines (TODO).
+  - Chat tab: text questions -> call LangGraph agent (TODO).
 - util/: helper utilities.
 
 ## Recommended implementation path

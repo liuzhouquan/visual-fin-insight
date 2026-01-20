@@ -1,29 +1,19 @@
 """
-UI entry (placeholder).
-Use Streamlit or Gradio to chat with the agent graph.
+UI entry (Gradio, placeholder).
+
+Goal: 
+- Upload PDF(s) -> trigger ingestion (chunk + index).
+- Chat panel -> call agent graph to answer questions over indexed docs.
 """
-import streamlit as st
-from core.rag_system import RAGSystem
+import gradio as gr
+from ui.gradio_app import create_gradio_ui
 
 
 def main():
-    st.title("Visual-Fin-Insight (skeleton)")
-    system = RAGSystem()
-    system.initialize()
-
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-
-    user_input = st.chat_input("Ask about the report...")
-    if user_input:
-        st.session_state.messages.append({"role": "user", "content": user_input})
-        st.chat_message("user").write(user_input)
-
-        # TODO: invoke agent graph when wired
-        st.chat_message("assistant").write("[placeholder answer]")
-
-    for msg in st.session_state.messages:
-        st.chat_message(msg["role"]).write(msg["content"])
+    """Launch Gradio app."""
+    demo = create_gradio_ui()
+    # TODO: adjust host/port and share flag as needed
+    demo.launch(server_name="0.0.0.0", server_port=7860)
 
 
 if __name__ == "__main__":

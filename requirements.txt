@@ -3,4 +3,5 @@ langchain
 langgraph
 qdrant-client
 llama-index
+gradio
 streamlit
