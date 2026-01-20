@@ -1,0 +1,6 @@
+# Placeholder dependencies (adjust as you implement)
+langchain
+langgraph
+qdrant-client
+llama-index
+streamlit
